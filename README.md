@@ -24,6 +24,22 @@ flowchart LR
 
 ---
 
+## Screenshots
+
+### Dashboard — Invoice History
+![BILLORA Dashboard — Invoice History](docs/images/dashboard.png)
+
+### Item & Inventory Management
+![BILLORA Items — Item & Inventory Management](docs/images/items.png)
+
+### Create New Invoice (Live Calculations)
+![BILLORA New Invoice — Live GST & Discount Calculation](docs/images/new-invoice.png)
+
+### Invoice Details
+![BILLORA Invoice Detail — Snapshot & Summary](docs/images/invoice-detail.png)
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |

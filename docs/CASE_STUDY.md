@@ -68,7 +68,7 @@ flowchart LR
   User[Browser User] --> UI[React TypeScript SPA]
   UI -->|HTTP JSON and PDF Blob| API[Express TypeScript API]
   API -->|Validate and Recompute| DB[(MongoDB Collections)]
-  API -->|Stream A4 PDF| Fonts[PDFKit with Inter TTF]
+  API -->|Render A4 PDF| PDF[PDFKit with Inter TTF]
 ```
 
 - **Catalog (`/items`):** Supports creating, viewing, editing, and deleting items with `{ label, value }` variants.
