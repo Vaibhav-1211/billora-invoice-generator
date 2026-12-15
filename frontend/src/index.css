@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #F7F7F8;
+  color: #1F2937;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer components {
+  .page-shell {
+    @apply min-h-screen bg-page py-6 px-4 sm:px-6 lg:py-8 lg:px-8;
+  }
+
+  .card {
+    @apply bg-surface rounded-xl border border-border shadow-subtle;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2.5 bg-primary text-white text-sm font-medium rounded-lg hover:bg-primary-hover transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-surface border border-border text-primary text-sm font-medium rounded-lg hover:bg-page transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2;
+  }
+
+  .btn-sm-secondary {
+    @apply px-3 py-1.5 bg-surface border border-border text-primary text-xs font-medium rounded-lg hover:bg-page transition-colors inline-flex items-center justify-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus-visible:ring-2 focus-visible:ring-accent;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2.5 bg-danger text-white text-sm font-medium rounded-lg hover:bg-danger-hover transition-colors inline-flex items-center justify-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger focus-visible:ring-offset-2;
+  }
+
+  .btn-sm-danger {
+    @apply px-3 py-1.5 bg-surface border border-border text-danger text-xs font-medium rounded-lg hover:bg-danger-soft hover:border-danger-border transition-colors inline-flex items-center justify-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger;
+  }
+
+  .table-head {
+    @apply bg-page border-b border-border text-secondary uppercase text-xs font-medium tracking-wider;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 bg-surface border border-border rounded-lg text-sm text-primary placeholder:text-secondary/60 focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent transition-colors;
+  }
+
+  .input-label {
+    @apply block text-xs font-medium text-secondary mb-1.5 uppercase tracking-wider;
+  }
+
+  .invoice-badge {
+    @apply inline-flex items-center font-sans font-medium tabular-nums text-accent bg-accent-soft px-2.5 py-1 rounded-md text-xs;
+  }
+}
+
+/* Smooth neutral scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F7F7F8;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D1D5DB;
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #9CA3AF;
+}
