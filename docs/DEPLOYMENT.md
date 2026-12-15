@@ -43,7 +43,7 @@ Create a **Web Service** on Render connected to this repository:
 | Setting | Value |
 |---|---|
 | **Root Directory** | `backend` |
-| **Build Command** | `npm ci && npm run build` |
+| **Build Command** | `npm ci --include=dev && npm run build` |
 | **Start Command** | `npm start` |
 | **Health Check Path** | `/health` |
 
