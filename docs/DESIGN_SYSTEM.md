@@ -58,12 +58,12 @@ Defined in [index.css](../frontend/src/index.css):
 
 ```mermaid
 flowchart TB
-  Shell[App Flex Shell] --> Sidebar[Sidebar 240px Desktop or Drawer]
-  Shell --> MobileHeader[Sticky Mobile Header lg:hidden]
-  Shell --> Main[Main Content Area lg:ml-240px]
-  Main --> PageShell[.page-shell Container]
+  Shell[App Flex Shell] --> Sidebar[Sidebar Desktop or Mobile Drawer]
+  Shell --> MobileHeader[Sticky Mobile Header]
+  Shell --> Main[Main Content Area]
+  Main --> PageShell[Page Shell Container]
   PageShell --> PageHeader[PageHeader Title Back Actions]
-  PageShell --> Cards[Cards and Overflow-X Tables]
+  PageShell --> Cards[Cards and Scrollable Tables]
   PageShell --> Modal[ConfirmModal Backdrop]
 ```
 

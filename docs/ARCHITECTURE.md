@@ -9,7 +9,7 @@ BILLORA is a full-stack invoice and item catalog application composed of a React
 ```mermaid
 flowchart LR
   User[Browser User] --> Frontend[React Vite SPA]
-  Frontend -->|HTTP JSON and Blob /api| Proxy[Vite Dev Proxy or Origin]
+  Frontend -->|HTTP JSON and PDF Blob| Proxy[Vite Dev Proxy or Origin]
   Proxy --> Backend[Express API Server]
   Backend --> Mongo[(MongoDB Database)]
   Backend --> Fonts[Inter TTF Font Assets]
@@ -66,9 +66,9 @@ The frontend uses `react-router-dom` v6 inside [App.tsx](../frontend/src/App.tsx
 ```mermaid
 flowchart TD
   Req[Incoming Request] --> Router{Express Router}
-  Router -->|/api/items| ItemCtrl[itemController]
-  Router -->|/api/invoices| InvCtrl[invoiceController]
-  Router -->|/| Health[Health Check JSON]
+  Router -->|items route| ItemCtrl[itemController]
+  Router -->|invoices route| InvCtrl[invoiceController]
+  Router -->|root route| Health[Health Check JSON]
   ItemCtrl --> ItemModel[Item Model]
   InvCtrl --> InvModel[Invoice Model]
   InvCtrl --> CounterModel[Counter Model]

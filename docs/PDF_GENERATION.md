@@ -39,7 +39,7 @@ flowchart TD
   TermsCheck -->|Yes| DrawTerms[Draw Terms and Conditions]
   NewPageTerms --> DrawTerms
   DrawTerms --> Pass[Loop bufferedPageRange for headers and footers]
-  Pass --> End[doc.end streams to HTTP response]
+  Pass --> End[Stream PDF to HTTP response]
 ```
 
 ---
