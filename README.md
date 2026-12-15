@@ -117,6 +117,7 @@ See [API Reference](./docs/API.md) for request/response schemas and validation r
 - [Architecture Decisions (ADRs)](./docs/DECISIONS.md) — Rationale for numbering, snapshots, math parity, and tooling
 
 ### Project & Community
+- [Case Study](./docs/CASE_STUDY.md) — Engineering case study covering challenges, design approach, and trade-offs
 - [Roadmap](./docs/ROADMAP.md)
 - [Contributing](./CONTRIBUTING.md)
 - [Security Policy](./SECURITY.md)
