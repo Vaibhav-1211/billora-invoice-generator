@@ -8,6 +8,8 @@ Version numbers reflect `backend/package.json` and `frontend/package.json`, and 
 
 ## [Unreleased]
 
+- Added split-deployment support for Vercel (frontend) and Render (backend) with `frontend/vercel.json`, `frontend/.env.example`, `VITE_API_URL`, `GET /health`, and `docs/DEPLOYMENT.md`.
+- Added shared-password login (`POST /api/auth/login` with constant-time check, rate limiting, and 12-hour HMAC-SHA256 Bearer tokens), production `CORS_ORIGIN` enforcement, frontend Login page and Sidebar Logout button, and runtime `JURISDICTION_CITY` env support.
 - Removed CONTRIBUTING.md and pull request template; project is not accepting contributions.
 - Removed MIT license; project is all rights reserved.
 - Added technical documentation suite under `docs/` (`ARCHITECTURE.md`, `API.md`, `DATA_MODEL.md`, `SETUP.md`, `DESIGN_SYSTEM.md`, `PDF_GENERATION.md`, `TESTING.md`, `DECISIONS.md`, `ROADMAP.md`, `CASE_STUDY.md`).

@@ -19,20 +19,30 @@ cp backend/.env.example backend/.env
 Contents of [backend/.env.example](../backend/.env.example):
 
 ```env
-# Port 5001 avoids macOS AirPlay Receiver on port 5000
+NODE_ENV=development
 PORT=5001
 MONGO_URI=mongodb://localhost:27017/billora_invoices
-# For remote/Atlas MongoDB (replace placeholders with your credentials in .env, never commit):
-# MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/billora_invoices
+APP_PASSWORD=
+AUTH_SECRET=
+CORS_ORIGIN=
+JURISDICTION_CITY=
 ```
+
+Optionally copy `frontend/.env.example` if overriding the API origin locally (leave `VITE_API_URL` empty in dev to use Vite's `/api` proxy).
 
 ### Environment Variables
 
 | Variable | Location | Default in Code | Purpose |
 |---|---|---|---|
+| `NODE_ENV` | `backend/.env` | `undefined` (dev) | Enables strict auth, `AUTH_SECRET`, and `CORS_ORIGIN` checks when `production` |
 | `PORT` | `backend/.env` | `5000` (if unset; `.env.example` sets `5001`) | Port for Express HTTP server |
 | `MONGO_URI` | `backend/.env` | `mongodb://localhost:27017/billora_invoices` | MongoDB connection string |
+| `APP_PASSWORD` | `backend/.env` | Unset (auth off in dev) | Shared workspace login password (required in production) |
+| `AUTH_SECRET` | `backend/.env` | Unset (auth off in dev) | HMAC-SHA256 signing secret, min 32 chars in production |
+| `CORS_ORIGIN` | `backend/.env` | Unset (open in dev) | Exact allowed frontend origin with no trailing slash (required in production) |
+| `JURISDICTION_CITY` | `backend/.env` | `'[JURISDICTION_CITY]'` | Optional city name for clause 3 in generated PDF Terms & Conditions |
 | `VITE_API_TARGET` | Frontend shell env | `http://localhost:5001` | Target URL for Vite's `/api` dev proxy |
+| `VITE_API_URL` | `frontend/.env` | Empty (uses `/api`) | Backend base URL for split production builds (Vercel) |
 
 ---
 
@@ -102,19 +112,15 @@ npm run build
 npm run preview
 ```
 
-> **Note:** `vite preview` does not run the dev-server `server.proxy` middleware for production deployments, and `frontend/src/api/axios.ts` targets relative `/api`. Production hosting and reverse-proxy configuration are `TBD`.
+> **Note:** `vite preview` does not run the dev-server `server.proxy` middleware for production deployments. For split production hosting on Vercel + Render, see [Deployment Guide](./DEPLOYMENT.md).
 
 ---
 
 ## 5. PDF Jurisdiction Clause Configuration
 
-In [backend/src/utils/generatePDF.ts](../backend/src/utils/generatePDF.ts):
+In [backend/src/utils/generatePDF.ts](../backend/src/utils/generatePDF.ts), `JURISDICTION_CITY` is read from `process.env.JURISDICTION_CITY` (defaulting to `'[JURISDICTION_CITY]'`).
 
-```ts
-const JURISDICTION_CITY = '[JURISDICTION_CITY]';
-```
-
-While this constant is empty or matches `[...]`, the PDF Terms & Conditions section renders only Payment Terms (15 days) and Late Fees (2% per month). Set `JURISDICTION_CITY` to a city name (e.g., `'Bengaluru'`) and rebuild to include clause 3 (`All disputes are subject to <city> jurisdiction only.`).
+While this value is empty or matches `[...]`, the PDF Terms & Conditions section renders only Payment Terms (15 days) and Late Fees (2% per month). Set `JURISDICTION_CITY` in `backend/.env` (or Render environment variables) to a city name (e.g., `Bengaluru`) to include clause 3 (`All disputes are subject to <city> jurisdiction only.`).
 
 ---
 

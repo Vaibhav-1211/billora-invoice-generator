@@ -2,21 +2,21 @@
 
 BILLORA is a full-stack invoice and item catalog application composed of a React 18 single-page application (`frontend/`) and a TypeScript Express REST API (`backend/`) backed by MongoDB via Mongoose.
 
-> **Scope note:** BILLORA currently has no authentication or authorization, no email sending, and no statutory GST compliance features (such as GSTIN, HSN/SAC codes, CGST/SGST/IGST breakdowns, or e-invoicing). Tax calculation is limited to per-line `5%`, `12%`, or `18%` percentage math.
+> **Scope note:** BILLORA is protected in production by **one shared workspace password** (`APP_PASSWORD`) issuing 12-hour HMAC-SHA256 Bearer tokens, with CORS restricted to `CORS_ORIGIN` (in development, auth stays off when env vars are unset and CORS is open). There are **no user accounts**, no email sending, and no statutory GST compliance features (such as GSTIN, HSN/SAC codes, CGST/SGST/IGST breakdowns, or e-invoicing). Tax calculation is limited to per-line `5%`, `12%`, or `18%` percentage math.
 
 ## System Context
 
 ```mermaid
 flowchart LR
   User[Browser User] --> Frontend[React Vite SPA]
-  Frontend -->|HTTP JSON and PDF Blob| Proxy[Vite Dev Proxy or Origin]
+  Frontend -->|HTTPS or Proxy /api Bearer Token| Proxy[Vite Dev Proxy or Direct VITE_API_URL]
   Proxy --> Backend[Express API Server]
   Backend --> Mongo[(MongoDB Database)]
   Backend --> Fonts[Inter TTF Font Assets]
   Backend -->|PDF Stream| Frontend
 ```
 
-In development, Vite listens on port `5173` and proxies `/api/*` requests to `VITE_API_TARGET` (defaulting to `http://localhost:5001` in [vite.config.ts](../frontend/vite.config.ts)). In production builds, the Axios client in [axios.ts](../frontend/src/api/axios.ts) still uses a relative `baseURL: '/api'`, so a reverse proxy or same-origin host must route `/api` to the backend server (deployment topology is currently `TBD`).
+In development, Vite listens on port `5173` and proxies `/api/*` requests to `VITE_API_TARGET` (defaulting to `http://localhost:5001` in [vite.config.ts](../frontend/vite.config.ts)) while `VITE_API_URL` stays empty. In split production deployments (Vercel + Render), the frontend sets `VITE_API_URL` to the Render backend origin, sends `Authorization: Bearer <token>` on every `/api` request, and uses [vercel.json](../frontend/vercel.json) rewrites so deep routes resolve to `/index.html`. See [Deployment Guide](./DEPLOYMENT.md).
 
 ## Repository Structure
 
@@ -61,14 +61,16 @@ The frontend uses `react-router-dom` v6 inside [App.tsx](../frontend/src/App.tsx
 
 ## Backend Architecture
 
-[index.ts](../backend/src/index.ts) initializes Express, enables open `cors()` and `express.json()`, mounts routers, connects to MongoDB via `mongoose.connect(MONGO_URI)`, and only starts listening once the database connection succeeds (exiting with status `1` on failure).
+[index.ts](../backend/src/index.ts) validates required production env vars (`APP_PASSWORD`, `AUTH_SECRET`, `CORS_ORIGIN`), configures CORS (restricted to `CORS_ORIGIN` in production; open in development), exposes unauthenticated `/health` and `/` checks, protects all `/api/*` routes except `/api/auth/login` via [authMiddleware.ts](../backend/src/middleware/authMiddleware.ts), connects to MongoDB via `mongoose.connect(MONGO_URI)`, and only starts listening on `process.env.PORT` once the database connection succeeds.
 
 ```mermaid
 flowchart TD
-  Req[Incoming Request] --> Router{Express Router}
-  Router -->|items route| ItemCtrl[itemController]
-  Router -->|invoices route| InvCtrl[invoiceController]
-  Router -->|root route| Health[Health Check JSON]
+  Req[Incoming Request] --> CORS[CORS Policy Check]
+  CORS -->|/health or /| Health[Health Check JSON]
+  CORS -->|/api| Auth[requireAuth Middleware]
+  Auth -->|/api/auth/login| AuthCtrl[authRoutes]
+  Auth -->|/api/items| ItemCtrl[itemController]
+  Auth -->|/api/invoices| InvCtrl[invoiceController]
   ItemCtrl --> ItemModel[Item Model]
   InvCtrl --> InvModel[Invoice Model]
   InvCtrl --> CounterModel[Counter Model]

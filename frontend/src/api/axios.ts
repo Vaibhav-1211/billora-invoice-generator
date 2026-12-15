@@ -1,9 +1,56 @@
 import axios from 'axios';
 import type { IItem, IInvoice, IInvoiceSummary } from '../types';
 
+const AUTH_TOKEN_KEY = 'billora_token';
+
+const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+let unauthorizedHandler: (() => void) | null = null;
+
+export const getAuthToken = (): string | null => sessionStorage.getItem(AUTH_TOKEN_KEY);
+
+export const setAuthToken = (token: string): void => {
+  sessionStorage.setItem(AUTH_TOKEN_KEY, token);
+};
+
+export const clearAuthToken = (): void => {
+  sessionStorage.removeItem(AUTH_TOKEN_KEY);
+};
+
+export const setUnauthorizedHandler = (handler: (() => void) | null): void => {
+  unauthorizedHandler = handler;
+};
+
 const api = axios.create({
-  baseURL: '/api',
+  baseURL: `${apiBase}/api`,
 });
+
+api.interceptors.request.use((config) => {
+  const token = getAuthToken();
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (error?.response?.status === 401) {
+      clearAuthToken();
+      unauthorizedHandler?.();
+    }
+    return Promise.reject(error);
+  }
+);
+
+// ─── Auth ─────────────────────────────────────────────────────────────────────
+
+export const login = async (password: string): Promise<{ token: string; expiresIn: number }> => {
+  const res = await api.post<{ token: string; expiresIn: number }>('/auth/login', { password });
+  setAuthToken(res.data.token);
+  return res.data;
+};
 
 // ─── Items ────────────────────────────────────────────────────────────────────
 
@@ -44,8 +91,23 @@ export const createInvoice = async (data: object): Promise<IInvoice> => {
 };
 
 export const downloadPDF = async (id: string, invoiceNumber: string): Promise<void> => {
-  const res = await api.get(`/invoices/${id}/pdf`, { responseType: 'blob' });
-  const url = window.URL.createObjectURL(new Blob([res.data], { type: 'application/pdf' }));
+  const token = getAuthToken();
+  const response = await fetch(`${apiBase}/api/invoices/${id}/pdf`, {
+    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+  });
+
+  if (response.status === 401) {
+    clearAuthToken();
+    unauthorizedHandler?.();
+    throw new Error('Unauthorized');
+  }
+
+  if (!response.ok) {
+    throw new Error('Failed to download PDF');
+  }
+
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
   link.setAttribute('download', `invoice-${invoiceNumber}.pdf`);

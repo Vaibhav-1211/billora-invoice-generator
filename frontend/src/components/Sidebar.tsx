@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboardIcon, PackageIcon, XIcon } from './Icons';
+import { LayoutDashboardIcon, LogOutIcon, PackageIcon, XIcon } from './Icons';
 
 const links = [
   { to: '/', label: 'Dashboard', Icon: LayoutDashboardIcon, end: true },
@@ -41,9 +41,10 @@ export function BilloraWordmark({ className = 'h-7 w-auto' }: { className?: stri
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
+  onLogout: () => void;
 }
 
-export default function Sidebar({ isOpen, onClose }: SidebarProps) {
+export default function Sidebar({ isOpen, onClose, onLogout }: SidebarProps) {
   return (
     <>
       {isOpen && (
@@ -101,9 +102,20 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           ))}
         </nav>
 
-        {/* Footer */}
-        <div className="px-6 py-4 border-t border-border">
-          <p className="text-secondary text-xs">BILLORA © 2026</p>
+        {/* Footer & Logout */}
+        <div className="px-3 py-3 border-t border-border space-y-2">
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              onLogout();
+            }}
+            className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium text-secondary hover:bg-danger-soft hover:text-danger transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-danger"
+          >
+            <LogOutIcon size={18} />
+            <span>Logout</span>
+          </button>
+          <p className="px-3 text-secondary text-xs">BILLORA © 2026</p>
         </div>
       </aside>
     </>

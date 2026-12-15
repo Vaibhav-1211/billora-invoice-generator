@@ -1,7 +1,7 @@
 import path from 'path';
 import PDFDocument from 'pdfkit';
 
-const JURISDICTION_CITY = '[JURISDICTION_CITY]';
+const JURISDICTION_CITY = process.env.JURISDICTION_CITY || '[JURISDICTION_CITY]';
 
 const COLORS = {
   page: '#FFFFFF',

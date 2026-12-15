@@ -2,7 +2,7 @@
 
 A full-stack invoice and item catalog application built with React 18, TypeScript, Vite, Tailwind CSS, Express, Mongoose, MongoDB, and PDFKit.
 
-> **Current Scope Limitations:** BILLORA is a local/single-workspace invoicing tool. It does **not** include authentication or user accounts, email sending, or statutory GST compliance (no GSTIN, HSN/SAC codes, CGST/SGST/IGST splits, or e-invoicing—only per-line `5%`, `12%`, or `18%` tax percentage arithmetic).
+> **Current Scope Limitations:** BILLORA is a single-workspace invoicing tool protected by **one shared password** (`APP_PASSWORD`) with 12-hour HMAC-SHA256 token login in production (optional in local development). There are **no user accounts or roles**, no email sending, and no statutory GST compliance (no GSTIN, HSN/SAC codes, CGST/SGST/IGST splits, or e-invoicing—only per-line `5%`, `12%`, or `18%` tax percentage arithmetic).
 
 ---
 
@@ -16,6 +16,7 @@ flowchart LR
   API --> PDF[PDFKit with Inter TTF]
 ```
 
+- **Authentication & CORS:** Single shared-password login (`POST /api/auth/login`, rate-limited) issuing 12-hour Bearer tokens in production, with CORS restricted to `CORS_ORIGIN`.
 - **Catalog Management (`/items`):** Create, view, edit, and delete products/services with optional `{ label, value }` variants and positive base prices.
 - **Invoice Builder (`/new-invoice`):** Capture customer details, add line items, apply `5%`/`12%`/`18%` tax and `%` or `₹` discounts with live totals, and save with server-authoritative calculation.
 - **Atomic Per-Year Numbering:** Assigns `INV-YYYY-XXXX` sequentially using a MongoDB `Counter` document (`invoice-YYYY`), with automatic `dueDate` (`invoiceDate + 15 days`).
@@ -105,7 +106,9 @@ See [Local Setup & Operations Guide](./docs/SETUP.md) for full configuration and
 
 | Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/` | Health check (`{"message":"BILLORA API running"}`) |
+| `GET` | `/` | Status check (`{"message":"BILLORA API running"}`) |
+| `GET` | `/health` | Unauthenticated health check (`{"status":"ok"}`) |
+| `POST` | `/api/auth/login` | Exchange shared `APP_PASSWORD` for 12-hour Bearer token |
 | `GET` | `/api/items` | List all items (newest first) |
 | `POST` | `/api/items` | Create item |
 | `PUT` | `/api/items/:id` | Update item |
@@ -127,6 +130,7 @@ See [API Reference](./docs/API.md) for request/response schemas and validation r
 - [API Reference](./docs/API.md) — REST endpoints, validation constraints, and examples
 - [Data Model](./docs/DATA_MODEL.md) — Mongoose schemas, hooks, and snapshot semantics
 - [Local Setup & Operations](./docs/SETUP.md) — Environment variables, dev/build commands, and troubleshooting
+- [Deployment Guide](./docs/DEPLOYMENT.md) — Split deployment on Vercel, Render, and MongoDB Atlas
 - [Design System](./docs/DESIGN_SYSTEM.md) — Tailwind tokens, component classes, icons, and layout shell
 - [PDF Generation](./docs/PDF_GENERATION.md) — PDFKit A4 layout, pagination, fonts, and jurisdiction config
 - [Testing & Verification](./docs/TESTING.md) — Build checks, manual test matrix, and automated testing gap

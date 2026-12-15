@@ -4,16 +4,28 @@ All API endpoints are served by the Express application in [backend/src/index.ts
 
 - **Development URL (via Vite proxy):** `/api/...` proxied to `http://localhost:5001` (configurable with `VITE_API_TARGET`).
 - **Direct backend default:** `http://localhost:5001` when using `backend/.env.example` (falls back to port `5000` if `PORT` is unset).
-- **Authentication:** None. All endpoints are unauthenticated.
-- **CORS:** Open (`cors()` with default wildcard configuration).
+- **Authentication:** In production (`NODE_ENV=production`), every `/api/*` endpoint except `POST /api/auth/login` requires `Authorization: Bearer <token>`. In development (`NODE_ENV !== 'production'`), auth is off unless both `APP_PASSWORD` and `AUTH_SECRET` are set.
+- **CORS:** Restricted to `CORS_ORIGIN` in production (allowing `Content-Type` and `Authorization`); open in development.
 
 ---
 
-## Health Check
+## Health Checks
+
+### `GET /health`
+
+Unauthenticated readiness/health check (used by Render).
+
+**Response `200 OK`**
+
+```json
+{
+  "status": "ok"
+}
+```
 
 ### `GET /`
 
-Verifies that the Express server is running.
+Verifies that the Express server is running (unauthenticated).
 
 **Response `200 OK`**
 
@@ -22,6 +34,29 @@ Verifies that the Express server is running.
   "message": "BILLORA API running"
 }
 ```
+
+---
+
+## Authentication API
+
+Defined in [authRoutes.ts](../backend/src/routes/authRoutes.ts) and [authMiddleware.ts](../backend/src/middleware/authMiddleware.ts).
+
+### `POST /api/auth/login`
+
+Validates the shared `APP_PASSWORD` using constant-time comparison and returns a 12-hour HMAC-SHA256 Bearer token. Rate-limited to 5 attempts per 15 minutes per IP.
+
+**Request Body**
+
+```json
+{
+  "password": "<APP_PASSWORD>"
+}
+```
+
+**Responses**
+- `200 OK` — `{ "token": "<jwt>", "expiresIn": 43200 }`
+- `401 Unauthorized` — `{ "error": "Invalid credentials" }`
+- `429 Too Many Requests` — `{ "error": "Too many login attempts. Please try again later." }` (includes `Retry-After` header)
 
 ---
 
