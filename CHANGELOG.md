@@ -8,8 +8,9 @@ Version numbers reflect `backend/package.json` and `frontend/package.json`, and 
 
 ## [Unreleased]
 
+- Removed MIT license; project is all rights reserved.
 - Added technical documentation suite under `docs/` (`ARCHITECTURE.md`, `API.md`, `DATA_MODEL.md`, `SETUP.md`, `DESIGN_SYSTEM.md`, `PDF_GENERATION.md`, `TESTING.md`, `DECISIONS.md`, `ROADMAP.md`, `CASE_STUDY.md`).
-- Added project and community files (`CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, `LICENSE`, and `.github/` issue/PR templates), captured UI screenshots in `docs/images/`, and expanded `README.md`.
+- Added project and community files (`CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`, and `.github/` issue/PR templates), captured UI screenshots in `docs/images/`, and expanded `README.md`.
 
 ---
 

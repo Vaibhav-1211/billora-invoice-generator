@@ -2,6 +2,7 @@
   "name": "billora-frontend",
   "type": "module",
   "version": "1.0.0",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",

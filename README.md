@@ -138,4 +138,9 @@ See [API Reference](./docs/API.md) for request/response schemas and validation r
 - [Contributing](./CONTRIBUTING.md)
 - [Security Policy](./SECURITY.md)
 - [Changelog](./CHANGELOG.md)
-- [License](./LICENSE)
+
+---
+
+Copyright (c) 2026 Vaibhav. All rights reserved.
+
+Bundled `Inter` fonts in [backend/assets/fonts/](./backend/assets/fonts/) are licensed under SIL OFL 1.1 (see [backend/assets/fonts/LICENSE.txt](./backend/assets/fonts/LICENSE.txt)).
