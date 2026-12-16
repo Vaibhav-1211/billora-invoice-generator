@@ -24,6 +24,7 @@ Only the current state of the `main` branch (`1.0.0`) is currently maintained.
 2. **In-Memory Rate Limiter:** Login rate limiting is stored in process memory (`backend/src/routes/authRoutes.ts`), so counts reset on server restart and do not share state across multiple backend instances.
 3. **No Built-in Helmet / Security Headers:** Express uses `cors()` and `express.json()` without extra response-hardening middleware.
 4. **Local Development Defaults:** When `NODE_ENV !== 'production'` and `APP_PASSWORD` / `AUTH_SECRET` are unset, all `/api` endpoints and CORS are open for local convenience.
+5. **Public Demo Hint (`VITE_DEMO_PASSWORD`):** When `VITE_DEMO_PASSWORD` is configured for a demo deployment, the demo password shown on the login screen is intentionally public.
 
 ---
 

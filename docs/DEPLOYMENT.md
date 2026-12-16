@@ -81,6 +81,9 @@ Import this repository into **Vercel** as a new project:
 | Variable | Value |
 |---|---|
 | `VITE_API_URL` | Your Render backend URL without a trailing slash (e.g., `https://<your-render-service>.onrender.com`) |
+| `VITE_DEMO_PASSWORD` | Optional; if set, displays a demo password card on the Login screen (leave unset for private deployments) |
+
+Note: Any `VITE_DEMO_PASSWORD` shown on the login screen is intentionally public in the client bundle.
 
 ### Client-Side Routing
 
