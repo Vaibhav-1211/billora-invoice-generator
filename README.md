@@ -2,19 +2,24 @@
 
 A full-stack invoice and item catalog application built with React 18, TypeScript, Vite, Tailwind CSS, Express, Mongoose, MongoDB, and PDFKit.
 
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-Express-339933?logo=node.js&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose-47A248?logo=mongodb&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?logo=tailwindcss&logoColor=white)
+
+## Live Demo & Case Study
+
+- **Web App:** [billora-invoice-generator-alpha.vercel.app](https://billora-invoice-generator-alpha.vercel.app)
+- **Portfolio:** [vaibhav-kabira.vercel.app](https://vaibhav-kabira.vercel.app)
+- **Portfolio Case Study:** *(TODO: add portfolio case study URL once published at `https://vaibhav-kabira.vercel.app/projects/billora`)*
+- **Repo Case Study:** [docs/CASE_STUDY.md](./docs/CASE_STUDY.md)
+
 > **Current Scope Limitations:** BILLORA is a single-workspace invoicing tool protected by **one shared password** (`APP_PASSWORD`) with 12-hour HMAC-SHA256 token login in production (optional in local development). There are **no user accounts or roles**, no email sending, and no statutory GST compliance (no GSTIN, HSN/SAC codes, CGST/SGST/IGST splits, or e-invoicing—only per-line `5%`, `12%`, or `18%` tax percentage arithmetic).
 
 ---
 
-## Architecture Overview
-
-```mermaid
-flowchart LR
-  User[Browser User] --> UI[React 18 Vite SPA]
-  UI -->|HTTP JSON and PDF Blob| API[Express TypeScript API]
-  API --> DB[(MongoDB via Mongoose)]
-  API --> PDF[PDFKit with Inter TTF]
-```
+## Features
 
 - **Authentication & CORS:** Single shared-password login (`POST /api/auth/login`, rate-limited) issuing 12-hour Bearer tokens in production, with CORS restricted to `CORS_ORIGIN`.
 - **Catalog Management (`/items`):** Create, view, edit, and delete products/services with optional `{ label, value }` variants and positive base prices.
@@ -52,6 +57,49 @@ flowchart LR
 
 ---
 
+## Architecture Overview
+
+```mermaid
+flowchart LR
+  User[Browser User] --> UI[React 18 Vite SPA]
+  UI -->|HTTP JSON and PDF Blob| API[Express TypeScript API]
+  API --> DB[(MongoDB via Mongoose)]
+  API --> PDF[PDFKit with Inter TTF]
+```
+
+See [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) for module layout and sequence flows.
+
+---
+
+## Folder Structure
+
+```text
+billora-invoice-generator/
+├── backend/
+│   ├── .env.example
+│   ├── assets/fonts/          # Bundled Inter TTF fonts (SIL OFL 1.1)
+│   └── src/
+│       ├── index.ts           # Express server, CORS, auth guard, MongoDB connect
+│       ├── controllers/       # invoiceController, itemController
+│       ├── middleware/        # authMiddleware (Bearer HMAC token check)
+│       ├── models/            # Counter, Invoice, Item Mongoose schemas
+│       ├── routes/            # authRoutes, invoiceRoutes, itemRoutes
+│       └── utils/             # auth (HMAC-SHA256) & generatePDF (PDFKit)
+├── frontend/
+│   ├── .env.example
+│   └── src/
+│       ├── api/axios.ts       # Axios client, token handling, PDF download
+│       ├── components/        # Sidebar, PageHeader, LineItemRow, ConfirmModal, Icons
+│       ├── pages/             # Dashboard, ItemsPage, Add/Edit/ViewItemPage, NewInvoicePage, InvoiceDetailPage, LoginPage
+│       ├── types/             # Shared TypeScript interfaces
+│       └── utils/             # calculations & format helpers
+└── docs/
+    ├── images/                # App screenshots
+    └── *.md                   # Architecture, API, Data Model, PDF, Setup, Deployment, ADRs
+```
+
+---
+
 ## Quick Start
 
 ### Prerequisites
@@ -59,10 +107,13 @@ flowchart LR
 - **Node.js** `18+` (tested with Node 22+ / 26)
 - **MongoDB** running locally on `localhost:27017` (or a MongoDB Atlas URI)
 
-### 1. Configure Environment & Install
+### 1. Clone & Configure Environment
 
 ```bash
+git clone https://github.com/Vaibhav-1211/billora-invoice-generator.git
+cd billora-invoice-generator
 cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env   # Optional locally; leave VITE_API_URL empty to use Vite proxy
 cd backend && npm ci
 cd ../frontend && npm ci
 ```
@@ -99,6 +150,30 @@ cd ../frontend && npm run build && npm run preview
 ```
 
 See [Local Setup & Operations Guide](./docs/SETUP.md) for full configuration and troubleshooting details.
+
+---
+
+## Environment Variables
+
+### Backend (`backend/.env`)
+
+| Variable | Required | Description |
+|---|---|---|
+| `NODE_ENV` | Yes (prod) | `development` or `production` |
+| `PORT` | Optional | Listening port (`5001` locally; Render sets `PORT` automatically) |
+| `MONGO_URI` | Yes | Local MongoDB or MongoDB Atlas URI |
+| `APP_PASSWORD` | Prod only | Shared workspace login password |
+| `AUTH_SECRET` | Prod only | HMAC-SHA256 signing secret (minimum 32 characters) |
+| `CORS_ORIGIN` | Prod only | Exact frontend origin with no trailing slash |
+| `JURISDICTION_CITY` | Optional | City name printed in the PDF jurisdiction clause |
+
+### Frontend (`frontend/.env`)
+
+| Variable | Required | Description |
+|---|---|---|
+| `VITE_API_URL` | Prod only | Deployed backend URL without trailing slash (leave empty locally to use Vite `/api` proxy) |
+| `VITE_SITE_URL` | Prod only | Deployed frontend URL without trailing slash for Open Graph / Twitter previews |
+| `VITE_DEMO_PASSWORD` | Optional | Public demo password shown on Login page (only for intentionally public demos) |
 
 ---
 
@@ -141,6 +216,17 @@ See [API Reference](./docs/API.md) for request/response schemas and validation r
 - [Roadmap](./docs/ROADMAP.md)
 - [Security Policy](./SECURITY.md)
 - [Changelog](./CHANGELOG.md)
+
+---
+
+## Author
+
+**Vaibhav Kabira** — Full-Stack Developer
+
+- Portfolio: [vaibhav-kabira.vercel.app](https://vaibhav-kabira.vercel.app)
+- LinkedIn: [linkedin.com/in/vaibhav-kabira-7a62a018a](https://www.linkedin.com/in/vaibhav-kabira-7a62a018a/)
+- Upwork: [upwork.com/freelancers/~01c35bf743ba4fbc4c](https://www.upwork.com/freelancers/~01c35bf743ba4fbc4c)
+- Email: [vaibhavkabira12@gmail.com](mailto:vaibhavkabira12@gmail.com)
 
 ---
 
