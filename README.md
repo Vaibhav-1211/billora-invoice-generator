@@ -12,7 +12,7 @@ A full-stack invoice and item catalog application built with React 18, TypeScrip
 
 - **Web App:** [billora-invoice-generator-alpha.vercel.app](https://billora-invoice-generator-alpha.vercel.app)
 - **Portfolio:** [vaibhav-kabira.vercel.app](https://vaibhav-kabira.vercel.app)
-- **Portfolio Case Study:** *(TODO: add portfolio case study URL once published at `https://vaibhav-kabira.vercel.app/projects/billora`)*
+- **Portfolio Case Study:** [vaibhav-kabira.vercel.app/projects/billora-full-stack-invoice-generator-with-react-node-js-and-mongo-db](https://vaibhav-kabira.vercel.app/projects/billora-full-stack-invoice-generator-with-react-node-js-and-mongo-db)
 - **Repo Case Study:** [docs/CASE_STUDY.md](./docs/CASE_STUDY.md)
 
 > **Current Scope Limitations:** BILLORA is a single-workspace invoicing tool protected by **one shared password** (`APP_PASSWORD`) with 12-hour HMAC-SHA256 token login in production (optional in local development). There are **no user accounts or roles**, no email sending, and no statutory GST compliance (no GSTIN, HSN/SAC codes, CGST/SGST/IGST splits, or e-invoicing—only per-line `5%`, `12%`, or `18%` tax percentage arithmetic).
